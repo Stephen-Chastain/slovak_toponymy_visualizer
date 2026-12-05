@@ -1,7 +1,7 @@
 -- 09_export.sql
 -- Writes the files the web map reads:
---   data/out/stare_mesto.geojsonl        -> tippecanoe -> docs/data/stare_mesto.pmtiles
---   docs/data/stare_mesto_popups.json    -> card content, loaded when a street is clicked
+--   data/out/bratislava.geojsonl        -> tippecanoe -> docs/data/bratislava.pmtiles
+--   docs/data/bratislava_popups.json    -> card content, loaded when a street is clicked
 --   docs/data/categories.json            -> legend labels and colours
 --
 -- Run by build_site.sh. To run it on its own, from the project root:
@@ -27,6 +27,7 @@ SELECT
 FROM curated.feature AS f
 JOIN raw.osm_street AS s
   ON s.name = f.name
+ AND s.district = f.district      -- the same street name can exist in several districts
 LEFT JOIN curated.namesake AS n
   ON n.qid = f.qid
 GROUP BY f.feature_id, s.feature_type;
@@ -43,7 +44,7 @@ COPY (
         ST_AsGeoJSON(geom)::JSON AS geometry
     FROM export_feature
     ORDER BY feature_id
-) TO 'data/out/stare_mesto.geojsonl' (FORMAT JSON);
+) TO 'data/out/bratislava.geojsonl' (FORMAT JSON);
 
 -- ---------------------------------------------------------------------------
 -- 2. Card content, one object per feature. blurb, if present, otherwise 'null'
@@ -67,7 +68,7 @@ COPY (
       ON n.qid = f.qid
     QUALIFY row_number() OVER (PARTITION BY f.feature_id ORDER BY f.feature_id) = 1
     ORDER BY f.feature_id
-) TO 'docs/data/stare_mesto_popups.json' (FORMAT JSON, ARRAY true);
+) TO 'docs/data/bratislava_popups.json' (FORMAT JSON, ARRAY true);
 
 -- ---------------------------------------------------------------------------
 -- 3. Category list for the legend and colours, from curated.category (Sheets).
@@ -92,7 +93,7 @@ COPY (
 -- Features that found no geometry (name mismatch between curated and raw):
 SELECT f.feature_id, f.name AS unmatched_name
 FROM curated.feature AS f
-ANTI JOIN raw.osm_street AS s ON s.name = f.name;
+ANTI JOIN raw.osm_street AS s ON s.name = f.name AND s.district = f.district;
 
 -- Same feature exported twice for the same geometry type:
 SELECT feature_id, feature_type, count(*) AS n

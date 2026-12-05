@@ -9,3 +9,8 @@ out geom;
 
 district codes used:
 3601700677 (Bratislava Staré Mesto) 6.10.26 for MVP setup and architecture design.
+3602185279 (Bratislava-Ružinov) 29.11.26
+3602190576 (Bratislava-Nové Mesto) 29.11.26
+3602208781 (Bratislava-Petržalka) 29.11.26
+3602208772 (Bratislava-Dúbravka) 29.11.26
+3602208779 (Bratislava-Devínska Nová Ves) 29.11.26
