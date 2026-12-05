@@ -26,8 +26,7 @@ SELECT
     ST_Union_Agg(s.geom)                                         AS geom
 FROM curated.feature AS f
 JOIN raw.osm_street AS s
-  ON s.name = f.name
- AND s.district = f.district      -- the same street name can exist in several districts
+    ON slug(s.district,s.name) = f.feature_id
 LEFT JOIN curated.namesake AS n
   ON n.qid = f.qid
 GROUP BY f.feature_id, s.feature_type;
@@ -93,7 +92,7 @@ COPY (
 -- Features that found no geometry (name mismatch between curated and raw):
 SELECT f.feature_id, f.name AS unmatched_name
 FROM curated.feature AS f
-ANTI JOIN raw.osm_street AS s ON s.name = f.name AND s.district = f.district;
+ANTI JOIN raw.osm_street AS s ON slug(s.district, s.name) = f.feature_id
 
 -- Same feature exported twice for the same geometry type:
 SELECT feature_id, feature_type, count(*) AS n

@@ -1,0 +1,7 @@
+district_code,source_file,osm_area_id,label
+stare-mesto,data/raw/staremesto.geojson,3601700677,Staré Mesto
+ruzinov,data/raw/ruzinov.geojson,3602185279,Ružinov
+nove-mesto,data/raw/novemesto.geojson,3602190576,Nové Mesto
+petrzalka,data/raw/petrzalka.geojson,3602208781,Petržalka
+dubravka,data/raw/dubravka.geojson,3602208772,Dúbravka
+devinska-nova-ves,data/raw/devinskanovaves.geojson,3602208779,Devínska Nová Ves
